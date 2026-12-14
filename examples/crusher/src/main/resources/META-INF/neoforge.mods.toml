@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-or-later"
+[[mods]]
+modId="pocketcrusher"
+version="1.0.0"
+displayName="Pocket Crusher"
+description="PocketGrid API v2 example. Fit a piston to crush cobblestone."
+[[dependencies.pocketcrusher]]
+modId="pocketgrid"
+type="required"
+versionRange="[4.1.0-beta.1,5)"
+ordering="AFTER"
+side="BOTH"

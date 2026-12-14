@@ -1,0 +1,76 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'io.github.yiyetang555'
+version = mod_version
+base.archivesName = "${rootProject.name}-1.21.1"
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven {
+        name = 'JEI'
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'mezz.jei' }
+    }
+    maven {
+        name = 'Curios'
+        url = 'https://maven.theillusivec4.top/'
+        content { includeGroup 'top.theillusivec4.curios' }
+    }
+}
+
+neoForge {
+    version = neo_version
+    runs {
+        client { client() }
+        gameTestServer {
+            type = 'gameTestServer'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'pocketgrid'
+        }
+        server { server(); programArgument '--nogui' }
+    }
+    mods {
+        pocketgrid { sourceSet sourceSets.main }
+    }
+}
+
+dependencies {
+    compileOnly 'mezz.jei:jei-1.21.1-common-api:19.76.1.484'
+    if (providers.gradleProperty('curiosJar').isPresent()) {
+        implementation files(providers.gradleProperty('curiosJar').get())
+    } else {
+        implementation "top.theillusivec4.curios:curios-neoforge:${curios_version}"
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
+
+processResources {
+    inputs.property 'mod_version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand mod_version: project.version
+    }
+}
+
+jar {
+    from('LICENSE', 'NOTICE.md')
+    exclude '**/gametest/**', '**/CursorRegression*.class', 'data/pocketgrid/structure/test_room.nbt'
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
+
+// Opt-in to keep test helpers and test structures out of development worlds.
+if (providers.gradleProperty('gameTests').isPresent()) {
+    sourceSets.main.java.srcDir 'src/gametest/java'
+    sourceSets.main.resources.srcDir 'src/gametest/resources'
+}
+
+
+if (providers.gradleProperty('gameTests').isPresent() && providers.gradleProperty('crusher').isPresent()) {
+    dependencies { runtimeOnly files('examples/crusher/build/libs/PocketCrusher-1.0.0.jar') }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "pocketgrid:item/ultimate_expansion"
+  }
+}

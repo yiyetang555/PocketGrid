@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_table": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:crafting_table"
+          }
+        ]
+      }
+    },
+    "knows_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "pocketgrid:basic_expansion"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_table",
+      "knows_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pocketgrid:basic_expansion"
+    ]
+  }
+}

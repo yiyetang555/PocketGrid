@@ -1,0 +1,14 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="GPL-3.0-or-later"
+[[mods]]
+modId="heatdial"
+version="1.0.0"
+displayName="Heat Dial"
+description="A PocketGrid furnace page example."
+[[dependencies.heatdial]]
+modId="pocketgrid"
+type="required"
+versionRange="[4.0.0-rc.6,5)"
+ordering="AFTER"
+side="CLIENT"

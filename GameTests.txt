@@ -1,0 +1,43 @@
+		Pocket Crusher 1.0.0 (pocketcrusher)
+[06:40:15] [Server thread/INFO] [minecraft/GameTestServer]: ========= 38 GAME TESTS COMPLETE IN 1.927 s ======================
+[06:40:15] [Server thread/INFO] [minecraft/GameTestServer]: All 38 required tests passed :)
+BUILD SUCCESSFUL in 37s
+
+separateWindows
+netherRoundTrip
+sameDimensionCommand
+overlayCursorRoundTrip
+slabShiftResult
+recipeAndEquipment
+guardTransitions
+logoutBeforeSave
+fullInventoryOverflow
+keepInventoryOnDeath
+otherContainersUntouched
+workshopLayout
+workshopProcessing
+externalLayoutAndWaypoint
+smithUpgrade
+externalOrderAndNameSafety
+unequipRefundsOnce
+levelsAndRecipes
+sortOnlyRealStorage
+extraStorageLifecycle
+specializedFurnaces
+anvilRepairAndRename
+anvilWearsAndBreaks
+ultimateAndStorage
+portableEnchantments
+allAnchors
+sixDevices
+legacyCutterRefund
+grindstoneCurses
+expandedChestTransfer
+movingAndLocks
+overflowRecovery
+enderCursorContinuity
+creativeWorkshop
+utilityMenus
+moduleRuntime
+modulePlans
+bucketsAndAutomation

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "pocketgrid:basic_expansion",
+    "pocketgrid:intermediate_expansion",
+    "pocketgrid:advanced_expansion",
+    "pocketgrid:ultimate_expansion"
+  ]
+}

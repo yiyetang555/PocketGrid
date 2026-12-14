@@ -1,0 +1,33 @@
+# Build output
+build/
+out/
+*.class
+*.jar
+!releases/*.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Gradle
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+
+# Minecraft
+run/
+logs/
+crash-reports/
+
+# Misc
+*.log
+*.tmp
+!downloads/*.jar
